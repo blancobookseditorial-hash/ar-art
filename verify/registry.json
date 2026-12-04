@@ -177,10 +177,17 @@
     },
     {
       "work": "A Dream of Wings",
-      "edition": "00512032026",
+      "edition": "00512042026",
       "format": "Painting",
       "status": "registered",
       "image": "/artwork-images/a-dream-of-wings-acrylic.jpg"
+    },
+     {
+      "work": "A Dream of Wings",
+      "edition": "00104122026",
+      "format": "Sublimation",
+      "status": "registered",
+      "image": "/artwork-images/A Dreams of wings_Sublimation.jpg"
     },
     {
       "work": "Seths Dreams",
@@ -195,6 +202,13 @@
       "format": "Painting",
       "status": "registered",
       "image": "/artwork-images/seths-dreams-painting.jpeg"
+    },
+     {
+      "work": "Seths Dreams",
+      "edition": "00104122026",
+      "format": "Sublimation",
+      "status": "registered",
+      "image": "/artwork-images/Seth's Dreams_sublimation.jpeg"
     },
      {
       "work": "Birth of Being",
@@ -224,6 +238,13 @@
       "status": "registered",
       "image": "/artwork-images/unfolding-the-sky-acrylic.jpg"
     },
+     {
+      "work": "Unfolding the Sky",
+      "edition": "00104122026",
+      "format": "Sublimation",
+      "status": "registered",
+      "image": "/artwork-images/Unfolding Sky_Sublimation.jpg"
+    },
     {
       "work": "El Lunatico",
       "edition": "00312032026",
@@ -237,6 +258,20 @@
       "format": "Painting",
       "status": "registered",
       "image": "/artwork-images/el-lunatico-acrylic.jpg"
+    },
+     {
+      "work": "El Lunatico",
+      "edition": "00104122026",
+      "format": "Sublimation",
+      "status": "registered",
+      "image": "/artwork-images/Lunatico_sublimation.jpg"
+    },
+    {
+      "work": "Anatomia de una isla",
+      "edition": "00212042026",
+      "format": "shirt",
+      "status": "registered",
+      "image": "/artwork-images/Anatomia-de-una-isla-shirt.jpeg"
     },
      {
       "work": "What Clouds cannot Dim",
