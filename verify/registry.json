@@ -167,6 +167,97 @@
       "format": "Painting",
       "status": "registered",
       "image": "/artwork-images/unfolding-the-sky-acrylic.jpg"
+    },
+     {
+      "work": "A Dream of Wings",
+      "edition": "00403122026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/a-dream-of-wings-acrylic.jpg"
+    },
+    {
+      "work": "A Dream of Wings",
+      "edition": "00512032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/a-dream-of-wings-acrylic.jpg"
+    },
+    {
+      "work": "Seths Dreams",
+      "edition": "00403122026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/seths-dreams-painting.jpeg"
+    },
+     {
+      "work": "Seths Dreams",
+      "edition": "00512032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/seths-dreams-painting.jpeg"
+    },
+     {
+      "work": "Birth of Being",
+      "edition": "00212032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/birth-of-being-acrylic.jpg"
+    },
+    {
+      "work": "Birth of Being",
+      "edition": "00312032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/birth-of-being-acrylic.jpg"
+    },
+      {
+      "work": "Unfolding the Sky",
+      "edition": "00512032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/unfolding-the-sky-acrylic.jpg"
+    },
+     {
+      "work": "Unfolding the Sky",
+      "edition": "00612032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/unfolding-the-sky-acrylic.jpg"
+    },
+    {
+      "work": "El Lunatico",
+      "edition": "00312032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/el-lunatico-acrylic.jpg"
+    },
+     {
+      "work": "El Lunatico",
+      "edition": "00403122026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/el-lunatico-acrylic.jpg"
+    },
+     {
+      "work": "What Clouds cannot Dim",
+      "edition": "00103122026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/What clouds cannot Dim.jpeg"
+    },
+       {
+      "work": "What Clouds cannot Dim",
+      "edition": "00212032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/What clouds cannot Dim.jpeg"
+    },
+     {
+      "work": "What Clouds cannot Dim",
+      "edition": "00312032026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/What clouds cannot Dim.jpeg"
     }
   ]
 }
