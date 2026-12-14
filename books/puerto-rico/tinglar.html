@@ -46,7 +46,8 @@ const status=document.querySelector('#status');
 const modal=document.querySelector('#winModal');
 const playAgain=document.querySelector('#playAgain');
 const langSelect=document.querySelector('#lang');
-let language=(new URLSearchParams(location.search).get('lang')==='en'?'en':'es');
+let language=new URLSearchParams(location.search).get('lang')==='en'?'en':'es';
+langSelect.value=language;
 const t={
  es:{title:'¡Ayuda al bebé tinglar! 🐢',lead:'Sigue el laberinto hasta mamá tinglar. Elige cualquiera de los <b>cuatro puntos verdes de inicio</b> y lleva el recorrido hasta la <b>meta azul</b>. ¡Ganas al tocar la meta!',reset:'↻ Intentar de nuevo',hint:'💡 Mostrar/Ocultar etiquetas',ready:'Elige uno de los cuatro puntos verdes para comenzar.',wrongStart:'Para comenzar toca cualquiera de los cuatro puntos verdes.',drawing:'¡Muy bien! Ahora llega hasta la meta azul.',retry:'No has llegado a la meta azul. Elige cualquier inicio verde para intentarlo otra vez.',won:'¡Muy bien, lo lograste! Llegaste a la meta azul.',winTitle:'¡Muy bien, lo lograste!',winSubtitle:'La mamá tinglar y su bebé ya van juntos hacia el mar. 🌊🐢',again:'Jugar otra vez',help:'<b>Para jugar:</b> elige cualquiera de los cuatro puntos verdes y arrastra hasta la meta azul. Solo ganas cuando llegas a la meta. Puedes elegir cualquier recorrido: todavía no se detectan choques con las paredes. Esta prueba todavía no incluye escaneo AR.',start:'INICIO',finish:'META AZUL',langLabel:'Idioma'},
  en:{title:'Help the Baby Sea Turtle! 🐢',lead:'Follow the maze to find Mama Sea Turtle. Choose any of the <b>four green starting points</b> and trace a path to the <b>blue finish point</b>. You win when you reach the blue point!',reset:'↻ Try Again',hint:'💡 Show/Hide Labels',ready:'Choose one of the four green starting points.',wrongStart:'Tap any of the four green points to start.',drawing:'Great job! Now reach the blue finish point.',retry:'You have not reached the blue finish point. Choose any green starting point and try again.',won:'Great job, you did it! You reached the blue finish point.',winTitle:'Great job, you did it!',winSubtitle:'Mama Sea Turtle and her baby are swimming into the ocean together. 🌊🐢',again:'Play Again',help:'<b>How to play:</b> choose any of the four green points and drag to the blue finish point. You win only when you reach the blue point. You can take any path: this version does not penalize crossing maze walls. Image scanning is not yet included.',start:'START',finish:'BLUE FINISH',langLabel:'Language'}
@@ -125,6 +126,6 @@ document.querySelector('#hint').addEventListener('click',()=>{showLabels=!showLa
 playAgain.addEventListener('click',reset);
 langSelect.addEventListener('change',e=>{language=e.target.value;translate();});
 modal.addEventListener('click',(e)=>{if(e.target===modal)reset();});
-langSelect.value=language;translate();
+translate();
 })();
 </script></body></html>

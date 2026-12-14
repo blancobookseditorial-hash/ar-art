@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Escáner de Bebé Tinglar | Blanco Books</title>
+<title>Escáner de Puerto Rico: Tinglar y Coquí | Blanco Books</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08212c;color:#fff;font:16px system-ui,-apple-system,"Segoe UI",sans-serif}
 #camera{position:fixed;inset:0;overflow:hidden}#camera video,#camera canvas{max-width:none}
@@ -14,7 +14,7 @@ footer{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:22px 15px calc(e
 button,.link{width:100%;max-width:450px;display:block;margin:0 auto 10px;padding:16px 14px;border:0;border-radius:12px;background:#54e0c1;color:#073638;font-size:16px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
 button[disabled]{opacity:.5}.secondary{background:#fff;color:#123740}.note{text-align:center;margin:7px auto 0;max-width:470px;font-size:12px;line-height:1.45;color:#e1f9f7}
 #frame{position:fixed;z-index:2;inset:26% 14% 27%;border:3px dashed #70ecc9;border-radius:16px;pointer-events:none}
-#frame::after{content:'🐢';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;opacity:.4}
+#frame::after{content:'🐢 🐸';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;opacity:.4}
 [hidden]{display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/","mindar-image-three":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"}}</script>
@@ -23,14 +23,14 @@ button[disabled]{opacity:.5}.secondary{background:#fff;color:#123740}.note{text-
 <div id="camera"></div><div id="frame" hidden></div>
 <header><div class="top"><div class="brand">BLANCO BOOKS · PUERTO RICO 🇵🇷</div><select id="lang" aria-label="Language"><option value="es">Español</option><option value="en">English</option></select></div>
 <p id="status" role="status" aria-live="polite"></p></header>
-<footer><button id="start">📷 <span id="startLabel"></span></button><button id="stop" class="secondary" hidden><span id="stopLabel"></span></button><a class="link secondary" id="demo" href="./tinglar.html"><span id="demoLabel"></span></a><p class="note" id="note"></p></footer>
+<footer><button id="start">📷 <span id="startLabel"></span></button><button id="stop" class="secondary" hidden><span id="stopLabel"></span></button><a class="link secondary" id="demo" href="./tinglar.html"><span id="demoLabel"></span></a><a class="link secondary" id="coquiDemo" href="./coqui.html"><span id="coquiDemoLabel"></span></a><p class="note" id="note"></p></footer>
 <script>
 // Language UI must work even if the AR library or camera is unavailable.
 const $=id=>document.getElementById(id);
 const lang=$('lang'),start=$('start'),stop=$('stop'),status=$('status');
 const text={
- es:{initial:'Escanea la ilustración del bebé tinglar de tu libro físico. Pulsa Activar cámara.',loading:'Preparando cámara y reconocimiento…',scanning:'Cámara encendida. Apunta hacia la ilustración del bebé tinglar. Usa buena luz.',found:'¡Imagen reconocida! Abriendo el juego…',stopped:'Cámara detenida.',error:'No pudimos activar el escáner.',https:'Necesitas una dirección HTTPS de Netlify para usar la cámara.',denied:'Permiso de cámara bloqueado. En tu navegador, permite Cámara para este sitio y vuelve a intentarlo.',missing:'No encontramos targets.mind. Comprueba que los tres archivos estén juntos.',module:'No se pudo cargar MindAR. Comprueba tu conexión o prueba Chrome / Safari.',camera:'No hay una cámara disponible o está ocupada por otra aplicación.',start:'Activar cámara',stop:'Detener cámara',demo:'🎮 Abrir juego sin escanear',note:'Versión de prueba. Puedes cambiar el idioma en cualquier momento.'},
- en:{initial:'Scan the baby sea turtle illustration in your printed coloring book. Tap Turn on camera.',loading:'Preparing camera and image recognition…',scanning:'Camera is on. Point at the baby sea turtle illustration in good lighting.',found:'Picture recognized! Opening the game…',stopped:'Camera stopped.',error:'We could not start the scanner.',https:'You need a Netlify HTTPS address to use the camera.',denied:'Camera permission blocked. Allow Camera for this site in your browser and try again.',missing:'Could not find targets.mind. Keep all three files in the same folder.',module:'Could not load MindAR. Check your internet connection or try Chrome / Safari.',camera:'No available camera, or the camera is in use by another app.',start:'Turn on camera',stop:'Stop camera',demo:'🎮 Open game without scanning',note:'Test version. You can switch languages at any time.'}
+ es:{initial:'Escanea la ilustración del bebé tinglar o del coquí de tu libro físico. Pulsa Activar cámara.',loading:'Preparando cámara y reconocimiento…',scanning:'Cámara encendida. Apunta hacia el bebé tinglar o el coquí. Usa buena luz.',found:'¡Imagen reconocida! Abriendo el juego…',stopped:'Cámara detenida.',error:'No pudimos activar el escáner.',https:'Necesitas una dirección HTTPS de Netlify para usar la cámara.',denied:'Permiso de cámara bloqueado. En tu navegador, permite Cámara para este sitio y vuelve a intentarlo.',missing:'No encontramos targets.mind. Comprueba que esté junto al escáner.',module:'No se pudo cargar MindAR. Comprueba tu conexión o prueba Chrome / Safari.',camera:'No hay una cámara disponible o está ocupada por otra aplicación.',start:'Activar cámara',stop:'Detener cámara',demo:'🐢 Jugar Bebé Tinglar',coquiDemo:'🐸 Jugar Coquí',note:'Versión de prueba. Puedes cambiar el idioma en cualquier momento.'},
+ en:{initial:'Scan the baby sea turtle or coquí illustration in your printed coloring book. Tap Turn on camera.',loading:'Preparing camera and image recognition…',scanning:'Camera is on. Point at the baby sea turtle or coquí illustration in good lighting.',found:'Picture recognized! Opening the game…',stopped:'Camera stopped.',error:'We could not start the scanner.',https:'You need a Netlify HTTPS address to use the camera.',denied:'Camera permission blocked. Allow Camera for this site in your browser and try again.',missing:'Could not find targets.mind beside the scanner.',module:'Could not load MindAR. Check your internet connection or try Chrome / Safari.',camera:'No available camera, or the camera is in use by another app.',start:'Turn on camera',stop:'Stop camera',demo:'🐢 Play Baby Turtle',coquiDemo:'🐸 Play Coquí',note:'Test version. You can switch languages at any time.'}
 };
 let phase='initial',errorCode='',detail='',engine=null,running=false,found=false;
 function render(){const t=text[lang.value];document.documentElement.lang=lang.value;
@@ -38,6 +38,8 @@ function render(){const t=text[lang.value];document.documentElement.lang=lang.va
   status.textContent=message;
   $('startLabel').textContent=t.start;$('stopLabel').textContent=t.stop;$('demoLabel').textContent=t.demo;$('note').textContent=t.note;
   $('demo').href='./tinglar.html?lang='+lang.value;
+  $('coquiDemoLabel').textContent=t.coquiDemo;
+  $('coquiDemo').href='./coqui.html?lang='+lang.value;
 }
 lang.addEventListener('change',render);
 function fail(code,e){console.error('Blanco Books scanner:',code,e);errorCode=code;detail=(e&&e.name)?e.name:'';phase='error';render();}
@@ -53,7 +55,16 @@ start.addEventListener('click',async()=>{
   try{imported=await import('mindar-image-three')}catch(e){console.error('Module load:',e);throw {code:'module',name:e.name||'ModuleLoadFailed'}}
   const MindARThree=imported.MindARThree;if(typeof MindARThree!=='function')throw {code:'module',name:'MindARThreeUnavailable'};
   engine=new MindARThree({container:$('camera'),imageTargetSrc:'./targets.mind',uiLoading:'no',uiScanning:'no',uiError:'no'});
-  const a=engine.addAnchor(0);a.onTargetFound=()=>{if(found)return;found=true;phase='found';render();setTimeout(()=>location.assign('./tinglar.html?lang='+lang.value),650)};
+  const games=[{target:0,path:'./tinglar.html'},{target:1,path:'./coqui.html'}];
+  for(const game of games){
+    const anchor=engine.addAnchor(game.target);
+    anchor.onTargetFound=()=>{
+      if(found)return;
+      found=true;phase='found';render();
+      // Captures the target identity and preserves the chosen language.
+      setTimeout(()=>location.assign(game.path+'?lang='+encodeURIComponent(lang.value)),650);
+    };
+  }
   await engine.start();engine.renderer.setAnimationLoop(()=>engine.renderer.render(engine.scene,engine.camera));
   phase='scanning';render();$('frame').hidden=false;start.hidden=true;stop.hidden=false;
  }catch(e){running=false;try{await engine?.stop()}catch(_){}engine=null;const code=e.code||(e.name==='NotAllowedError'||e.name==='PermissionDeniedError'?'denied':e.name==='NotFoundError'||e.name==='NotReadableError'?'camera':'error');fail(code,e);}finally{start.disabled=false;}
