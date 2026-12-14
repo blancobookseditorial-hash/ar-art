@@ -34,7 +34,7 @@
         </g>
       </svg>
     </div>
-    <a id="scanOther" class="scan-other" href="./index.html?lang=es">📷 Escanear otra página</a><button id="playAgain">Jugar otra vez</button>
+    <a id="scanOther" class="scan-other" href="./scanner.html?lang=es">📷 Escanear otra página</a><button id="playAgain">Jugar otra vez</button>
   </div>
 </div>
 
@@ -53,7 +53,7 @@ const t={
  en:{title:'Help the Baby Sea Turtle! 🐢',lead:'Follow the maze to find Mama Sea Turtle. Choose any of the <b>four green starting points</b> and trace a path to the <b>blue finish point</b>. You win when you reach the blue point!',reset:'↻ Try Again',hint:'💡 Show/Hide Labels',ready:'Choose one of the four green starting points.',wrongStart:'Tap any of the four green points to start.',drawing:'Great job! Now reach the blue finish point.',retry:'You have not reached the blue finish point. Choose any green starting point and try again.',won:'Great job, you did it! You reached the blue finish point.',winTitle:'Great job, you did it!',winSubtitle:'Mama Sea Turtle and her baby are swimming into the ocean together. 🌊🐢',again:'Play Again',scanOther:'📷 Scan another page',help:'<b>How to play:</b> choose any of the four green points and drag to the blue finish point. You win only when you reach the blue point. You can take any path: this version does not penalize crossing maze walls. Image scanning is not yet included.',start:'START',finish:'BLUE FINISH',langLabel:'Language'}
 };
 let statusKey='ready';
-function translate(){const a=t[language];document.documentElement.lang=language;document.querySelector('#gameTitle').textContent=a.title;document.querySelector('#lead').innerHTML=a.lead;document.querySelector('#reset').textContent=a.reset;document.querySelector('#hint').textContent=a.hint;document.querySelector('#help').innerHTML=a.help;document.querySelector('#winTitle').textContent=a.winTitle;document.querySelector('#winSubtitle').textContent=a.winSubtitle;playAgain.textContent=a.again;document.querySelector('#scanOther').textContent=a.scanOther;document.querySelector('#scanOther').href='./index.html?lang='+encodeURIComponent(language);document.querySelector('#langLabel').textContent=a.langLabel;label(statusKey,done?'success':'');render();}
+function translate(){const a=t[language];document.documentElement.lang=language;document.querySelector('#gameTitle').textContent=a.title;document.querySelector('#lead').innerHTML=a.lead;document.querySelector('#reset').textContent=a.reset;document.querySelector('#hint').textContent=a.hint;document.querySelector('#help').innerHTML=a.help;document.querySelector('#winTitle').textContent=a.winTitle;document.querySelector('#winSubtitle').textContent=a.winSubtitle;playAgain.textContent=a.again;document.querySelector('#scanOther').textContent=a.scanOther;document.querySelector('#scanOther').href='./scanner.html?lang='+encodeURIComponent(language);document.querySelector('#langLabel').textContent=a.langLabel;label(statusKey,done?'success':'');render();}
 
 const STARTS=[
   {x:180,y:956,label:'INICIO 1'},

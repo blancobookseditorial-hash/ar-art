@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escáner de Puerto Rico | Blanco Books</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08212c;color:#fff;font:16px system-ui,-apple-system,"Segoe UI",sans-serif}
+#camera{position:fixed;inset:0;overflow:hidden}#camera video,#camera canvas{max-width:none}
+header{position:fixed;z-index:5;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 16px) 16px 22px;background:linear-gradient(#08212cf5,#08212c00)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:13px;font-weight:800;letter-spacing:.04em}
+select{background:#fff;color:#15363e;padding:11px 13px;border-radius:10px;font:inherit;border:0}
+#status{max-width:460px;line-height:1.45;font-size:14px;margin:17px 0 0;padding:12px;border-radius:10px;background:#08212cc4;white-space:pre-wrap}
+footer{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:22px 15px calc(env(safe-area-inset-bottom) + 22px);background:linear-gradient(transparent,#08212cf5)}
+button,.link{width:100%;max-width:450px;display:block;margin:0 auto 10px;padding:16px 14px;border:0;border-radius:12px;background:#54e0c1;color:#073638;font-size:16px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer}
+button[disabled]{opacity:.5}.secondary{background:#fff;color:#123740}.note{text-align:center;margin:7px auto 0;max-width:470px;font-size:12px;line-height:1.45;color:#e1f9f7}
+#frame{position:fixed;z-index:2;inset:26% 14% 27%;border:3px dashed #70ecc9;border-radius:16px;pointer-events:none}
+#frame::after{content:'🐢 🐸 💃';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;opacity:.4}
+[hidden]{display:none!important}
+.menu-toggle{width:auto;max-width:none;display:inline-block;margin:0;padding:11px 14px;font-size:13px;background:#fff;color:#0a3540;flex-shrink:0}
+.side-menu{position:fixed;z-index:15;right:0;top:0;bottom:0;width:min(340px,86vw);padding:calc(env(safe-area-inset-top) + 22px) 20px 20px;background:#f7fffc;color:#163943;box-shadow:-12px 0 35px #0006;transform:translateX(110%);transition:transform .23s ease;overflow-y:auto}
+.side-menu.open{transform:translateX(0)}.menu-shade{position:fixed;z-index:14;inset:0;background:#0008}.menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.menu-head h2{font-size:21px;margin:0 0 10px}.menu-close{width:auto;max-width:none;margin:0 0 10px;padding:8px 12px;background:#164b52;color:white}.side-menu p{font-size:14px;line-height:1.5}.side-menu .link{font-size:15px;max-width:none;background:#d9f2eb;color:#164b52}.side-menu .back-library{display:block;color:#165b66;margin-top:22px}.side-menu a:focus-visible,.menu-toggle:focus-visible{outline:3px solid #edaa48;outline-offset:2px}
+@media(max-width:480px){header{padding-right:10px;padding-left:10px}.top{gap:6px}.brand{font-size:11px}.top select{padding:10px 6px;font-size:13px}.menu-toggle{padding:10px 7px}footer{padding-bottom:calc(env(safe-area-inset-bottom) + 13px)}}
+@media(prefers-reduced-motion:reduce){.side-menu{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/","mindar-image-three":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"}}</script>
+</head>
+<body>
+<div id="camera"></div><div id="frame" hidden></div>
+<header><div class="top"><div class="brand">BLANCO BOOKS · PUERTO RICO 🇵🇷</div><select id="lang" aria-label="Language"><option value="es">Español</option><option value="en">English</option></select><button id="openMenu" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sideMenu">☰ <span id="menuLabel">Juegos</span></button></div>
+<p id="status" role="status" aria-live="polite"></p></header>
+<footer><button id="start">📷 <span id="startLabel"></span></button><button id="stop" class="secondary" hidden><span id="stopLabel"></span></button><p class="note" id="note"></p></footer>
+<div id="menuShade" class="menu-shade" hidden></div>
+<aside id="sideMenu" class="side-menu" aria-label="Juegos disponibles" aria-hidden="true">
+ <div class="menu-head"><h2 id="menuTitle">Juegos disponibles</h2><button id="closeMenu" class="menu-close" type="button" aria-label="Cerrar menú">✕</button></div>
+ <p id="menuHelp">¿La cámara no funciona? Elige tu juego aquí.</p>
+ <a class="link secondary" id="demo" href="./tinglar.html"><span id="demoLabel">🐢 Bebé Tinglar</span></a>
+ <a class="link secondary" id="coquiDemo" href="./coqui.html"><span id="coquiDemoLabel">🐸 Coquí</span></a>
+ <a class="link secondary" id="bombaDemo" href="./bomba.html">🥁 Bomba y Plena</a>
+ <a class="back-library" href="../" id="libraryLink">← Volver a la biblioteca</a>
+</aside>
+<script>
+// Language UI must work even if the AR library or camera is unavailable.
+const $=id=>document.getElementById(id);
+const lang=$('lang'),start=$('start'),stop=$('stop'),status=$('status');
+const text={
+ es:{initial:'Escanea la ilustración del bebé tinglar, del coquí o de Bomba y Plena. Pulsa Activar cámara.',loading:'Preparando cámara y reconocimiento…',scanning:'Cámara encendida. Apunta al bebé tinglar, al coquí o a Bomba y Plena. Usa buena luz.',found:'¡Imagen reconocida! Abriendo el juego…',stopped:'Cámara detenida.',error:'No pudimos activar el escáner.',https:'Necesitas una dirección HTTPS de Netlify para usar la cámara.',denied:'Permiso de cámara bloqueado. En tu navegador, permite Cámara para este sitio y vuelve a intentarlo.',missing:'No encontramos targets.mind. Comprueba que esté junto al escáner.',module:'No se pudo cargar MindAR. Comprueba tu conexión o prueba Chrome / Safari.',camera:'No hay una cámara disponible o está ocupada por otra aplicación.',start:'Activar cámara',stop:'Detener cámara',demo:'🐢 Jugar Bebé Tinglar',coquiDemo:'🐸 Jugar Coquí',bombaDemo:'🥁 Bailar Bomba y Plena',menu:'☰ Juegos',menuTitle:'Juegos disponibles',menuHelp:'Si no puedes usar la cámara, selecciona un juego aquí.',library:'← Volver a la biblioteca',note:'Versión de prueba. Puedes cambiar el idioma en cualquier momento.'},
+ en:{initial:'Scan the baby turtle, coquí, or Bomba and Plena illustration in your printed coloring book. Tap Turn on camera.',loading:'Preparing camera and image recognition…',scanning:'Camera is on. Point at the baby turtle, coquí, or Bomba and Plena illustration in good lighting.',found:'Picture recognized! Opening the game…',stopped:'Camera stopped.',error:'We could not start the scanner.',https:'You need a Netlify HTTPS address to use the camera.',denied:'Camera permission blocked. Allow Camera for this site in your browser and try again.',missing:'Could not find targets.mind beside the scanner.',module:'Could not load MindAR. Check your internet connection or try Chrome / Safari.',camera:'No available camera, or the camera is in use by another app.',start:'Turn on camera',stop:'Stop camera',demo:'🐢 Play Baby Turtle',coquiDemo:'🐸 Play Coquí',bombaDemo:'🥁 Dance Bomba and Plena',menu:'☰ Games',menuTitle:'Available games',menuHelp:'If the camera is unavailable, choose a game here.',library:'← Back to book library',note:'Test version. You can switch languages at any time.'}
+};
+let phase='initial',errorCode='',detail='',engine=null,running=false,found=false;
+function render(){const t=text[lang.value];document.documentElement.lang=lang.value;
+  let message=t[phase]||t.error;if(errorCode)message+='\n'+(t[errorCode]||'')+(detail?'\n('+detail+')':'');
+  status.textContent=message;
+  $('startLabel').textContent=t.start;$('stopLabel').textContent=t.stop;$('demoLabel').textContent=t.demo;$('note').textContent=t.note;
+  $('demo').href='./tinglar.html?lang='+lang.value;
+  $('coquiDemoLabel').textContent=t.coquiDemo;
+  $('coquiDemo').href='./coqui.html?lang='+lang.value; $('bombaDemo').href='./bomba.html?lang='+lang.value; $('bombaDemo').textContent=t.bombaDemo;
+  $('menuLabel').textContent=t.menu.replace(/^☰ /,'');$('menuTitle').textContent=t.menuTitle;$('menuHelp').textContent=t.menuHelp;$('libraryLink').textContent=t.library;
+}
+lang.addEventListener('change',render);
+const menu=$('sideMenu'),shade=$('menuShade'),menuButton=$('openMenu');
+function setMenu(open){menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));shade.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));if(open)$('closeMenu').focus();else menuButton.focus();}
+menuButton.addEventListener('click',()=>setMenu(true));$('closeMenu').addEventListener('click',()=>setMenu(false));shade.addEventListener('click',()=>setMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
+function fail(code,e){console.error('Blanco Books scanner:',code,e);errorCode=code;detail=(e&&e.name)?e.name:'';phase='error';render();}
+async function turnOff(){running=false;try{if(engine){engine.renderer?.setAnimationLoop(null);await engine.stop()}}catch(e){console.warn(e)}engine=null;$('frame').hidden=true;start.hidden=false;stop.hidden=true;start.disabled=false;phase='stopped';errorCode='';detail='';render();}
+start.addEventListener('click',async()=>{
+ if(running)return;running=true;found=false;phase='loading';errorCode='';detail='';render();start.disabled=true;
+ try{
+  if(!window.isSecureContext)throw {code:'https',name:'InsecureContext'};
+  if(!navigator.mediaDevices?.getUserMedia)throw {code:'camera',name:'MediaDevicesUnavailable'};
+  let r;
+  try{r=await fetch('./targets.mind',{method:'HEAD',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status)}catch(e){throw {code:'missing',name:'TargetNotFound'}}
+  let imported;
+  try{imported=await import('mindar-image-three')}catch(e){console.error('Module load:',e);throw {code:'module',name:e.name||'ModuleLoadFailed'}}
+  const MindARThree=imported.MindARThree;if(typeof MindARThree!=='function')throw {code:'module',name:'MindARThreeUnavailable'};
+  engine=new MindARThree({container:$('camera'),imageTargetSrc:'./targets.mind',uiLoading:'no',uiScanning:'no',uiError:'no'});
+  const games=[{target:0,path:'./tinglar.html'},{target:1,path:'./coqui.html'},{target:2,path:'./bomba.html'}];
+  for(const game of games){
+    const anchor=engine.addAnchor(game.target);
+    anchor.onTargetFound=()=>{
+      if(found)return;
+      found=true;phase='found';render();
+      // Captures the target identity and preserves the chosen language.
+      setTimeout(()=>location.assign(game.path+'?lang='+encodeURIComponent(lang.value)),650);
+    };
+  }
+  await engine.start();engine.renderer.setAnimationLoop(()=>engine.renderer.render(engine.scene,engine.camera));
+  phase='scanning';render();$('frame').hidden=false;start.hidden=true;stop.hidden=false;
+ }catch(e){running=false;try{await engine?.stop()}catch(_){}engine=null;const code=e.code||(e.name==='NotAllowedError'||e.name==='PermissionDeniedError'?'denied':e.name==='NotFoundError'||e.name==='NotReadableError'?'camera':'error');fail(code,e);}finally{start.disabled=false;}
+});
+stop.addEventListener('click',turnOff);
+lang.value=new URLSearchParams(location.search).get('lang')==='en'?'en':'es';
+render();
+</script>
+</body></html>
