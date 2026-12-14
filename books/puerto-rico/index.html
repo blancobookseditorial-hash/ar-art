@@ -16,21 +16,34 @@ button[disabled]{opacity:.5}.secondary{background:#fff;color:#123740}.note{text-
 #frame{position:fixed;z-index:2;inset:26% 14% 27%;border:3px dashed #70ecc9;border-radius:16px;pointer-events:none}
 #frame::after{content:'🐢 🐸';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:52px;opacity:.4}
 [hidden]{display:none!important}
+.menu-toggle{width:auto;max-width:none;display:inline-block;margin:0;padding:11px 14px;font-size:13px;background:#fff;color:#0a3540;flex-shrink:0}
+.side-menu{position:fixed;z-index:15;right:0;top:0;bottom:0;width:min(340px,86vw);padding:calc(env(safe-area-inset-top) + 22px) 20px 20px;background:#f7fffc;color:#163943;box-shadow:-12px 0 35px #0006;transform:translateX(110%);transition:transform .23s ease;overflow-y:auto}
+.side-menu.open{transform:translateX(0)}.menu-shade{position:fixed;z-index:14;inset:0;background:#0008}.menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.menu-head h2{font-size:21px;margin:0 0 10px}.menu-close{width:auto;max-width:none;margin:0 0 10px;padding:8px 12px;background:#164b52;color:white}.side-menu p{font-size:14px;line-height:1.5}.side-menu .link{font-size:15px;max-width:none;background:#d9f2eb;color:#164b52}.side-menu .back-library{display:block;color:#165b66;margin-top:22px}.side-menu a:focus-visible,.menu-toggle:focus-visible{outline:3px solid #edaa48;outline-offset:2px}
+@media(max-width:480px){header{padding-right:10px;padding-left:10px}.top{gap:6px}.brand{font-size:11px}.top select{padding:10px 6px;font-size:13px}.menu-toggle{padding:10px 7px}footer{padding-bottom:calc(env(safe-area-inset-bottom) + 13px)}}
+@media(prefers-reduced-motion:reduce){.side-menu{transition:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/","mindar-image-three":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"}}</script>
 </head>
 <body>
 <div id="camera"></div><div id="frame" hidden></div>
-<header><div class="top"><div class="brand">BLANCO BOOKS · PUERTO RICO 🇵🇷</div><select id="lang" aria-label="Language"><option value="es">Español</option><option value="en">English</option></select></div>
+<header><div class="top"><div class="brand">BLANCO BOOKS · PUERTO RICO 🇵🇷</div><select id="lang" aria-label="Language"><option value="es">Español</option><option value="en">English</option></select><button id="openMenu" class="menu-toggle" type="button" aria-expanded="false" aria-controls="sideMenu">☰ <span id="menuLabel">Juegos</span></button></div>
 <p id="status" role="status" aria-live="polite"></p></header>
-<footer><button id="start">📷 <span id="startLabel"></span></button><button id="stop" class="secondary" hidden><span id="stopLabel"></span></button><a class="link secondary" id="demo" href="./tinglar.html"><span id="demoLabel"></span></a><a class="link secondary" id="coquiDemo" href="./coqui.html"><span id="coquiDemoLabel"></span></a><p class="note" id="note"></p></footer>
+<footer><button id="start">📷 <span id="startLabel"></span></button><button id="stop" class="secondary" hidden><span id="stopLabel"></span></button><p class="note" id="note"></p></footer>
+<div id="menuShade" class="menu-shade" hidden></div>
+<aside id="sideMenu" class="side-menu" aria-label="Juegos disponibles" aria-hidden="true">
+ <div class="menu-head"><h2 id="menuTitle">Juegos disponibles</h2><button id="closeMenu" class="menu-close" type="button" aria-label="Cerrar menú">✕</button></div>
+ <p id="menuHelp">¿La cámara no funciona? Elige tu juego aquí.</p>
+ <a class="link secondary" id="demo" href="./tinglar.html"><span id="demoLabel">🐢 Bebé Tinglar</span></a>
+ <a class="link secondary" id="coquiDemo" href="./coqui.html"><span id="coquiDemoLabel">🐸 Coquí</span></a>
+ <a class="back-library" href="../" id="libraryLink">← Volver a la biblioteca</a>
+</aside>
 <script>
 // Language UI must work even if the AR library or camera is unavailable.
 const $=id=>document.getElementById(id);
 const lang=$('lang'),start=$('start'),stop=$('stop'),status=$('status');
 const text={
- es:{initial:'Escanea la ilustración del bebé tinglar o del coquí de tu libro físico. Pulsa Activar cámara.',loading:'Preparando cámara y reconocimiento…',scanning:'Cámara encendida. Apunta hacia el bebé tinglar o el coquí. Usa buena luz.',found:'¡Imagen reconocida! Abriendo el juego…',stopped:'Cámara detenida.',error:'No pudimos activar el escáner.',https:'Necesitas una dirección HTTPS de Netlify para usar la cámara.',denied:'Permiso de cámara bloqueado. En tu navegador, permite Cámara para este sitio y vuelve a intentarlo.',missing:'No encontramos targets.mind. Comprueba que esté junto al escáner.',module:'No se pudo cargar MindAR. Comprueba tu conexión o prueba Chrome / Safari.',camera:'No hay una cámara disponible o está ocupada por otra aplicación.',start:'Activar cámara',stop:'Detener cámara',demo:'🐢 Jugar Bebé Tinglar',coquiDemo:'🐸 Jugar Coquí',note:'Versión de prueba. Puedes cambiar el idioma en cualquier momento.'},
- en:{initial:'Scan the baby sea turtle or coquí illustration in your printed coloring book. Tap Turn on camera.',loading:'Preparing camera and image recognition…',scanning:'Camera is on. Point at the baby sea turtle or coquí illustration in good lighting.',found:'Picture recognized! Opening the game…',stopped:'Camera stopped.',error:'We could not start the scanner.',https:'You need a Netlify HTTPS address to use the camera.',denied:'Camera permission blocked. Allow Camera for this site in your browser and try again.',missing:'Could not find targets.mind beside the scanner.',module:'Could not load MindAR. Check your internet connection or try Chrome / Safari.',camera:'No available camera, or the camera is in use by another app.',start:'Turn on camera',stop:'Stop camera',demo:'🐢 Play Baby Turtle',coquiDemo:'🐸 Play Coquí',note:'Test version. You can switch languages at any time.'}
+ es:{initial:'Escanea la ilustración del bebé tinglar o del coquí de tu libro físico. Pulsa Activar cámara.',loading:'Preparando cámara y reconocimiento…',scanning:'Cámara encendida. Apunta hacia el bebé tinglar o el coquí. Usa buena luz.',found:'¡Imagen reconocida! Abriendo el juego…',stopped:'Cámara detenida.',error:'No pudimos activar el escáner.',https:'Necesitas una dirección HTTPS de Netlify para usar la cámara.',denied:'Permiso de cámara bloqueado. En tu navegador, permite Cámara para este sitio y vuelve a intentarlo.',missing:'No encontramos targets.mind. Comprueba que esté junto al escáner.',module:'No se pudo cargar MindAR. Comprueba tu conexión o prueba Chrome / Safari.',camera:'No hay una cámara disponible o está ocupada por otra aplicación.',start:'Activar cámara',stop:'Detener cámara',demo:'🐢 Jugar Bebé Tinglar',coquiDemo:'🐸 Jugar Coquí',menu:'☰ Juegos',menuTitle:'Juegos disponibles',menuHelp:'Si no puedes usar la cámara, selecciona un juego aquí.',library:'← Volver a la biblioteca',note:'Versión de prueba. Puedes cambiar el idioma en cualquier momento.'},
+ en:{initial:'Scan the baby sea turtle or coquí illustration in your printed coloring book. Tap Turn on camera.',loading:'Preparing camera and image recognition…',scanning:'Camera is on. Point at the baby sea turtle or coquí illustration in good lighting.',found:'Picture recognized! Opening the game…',stopped:'Camera stopped.',error:'We could not start the scanner.',https:'You need a Netlify HTTPS address to use the camera.',denied:'Camera permission blocked. Allow Camera for this site in your browser and try again.',missing:'Could not find targets.mind beside the scanner.',module:'Could not load MindAR. Check your internet connection or try Chrome / Safari.',camera:'No available camera, or the camera is in use by another app.',start:'Turn on camera',stop:'Stop camera',demo:'🐢 Play Baby Turtle',coquiDemo:'🐸 Play Coquí',menu:'☰ Games',menuTitle:'Available games',menuHelp:'If the camera is unavailable, choose a game here.',library:'← Back to book library',note:'Test version. You can switch languages at any time.'}
 };
 let phase='initial',errorCode='',detail='',engine=null,running=false,found=false;
 function render(){const t=text[lang.value];document.documentElement.lang=lang.value;
@@ -40,8 +53,12 @@ function render(){const t=text[lang.value];document.documentElement.lang=lang.va
   $('demo').href='./tinglar.html?lang='+lang.value;
   $('coquiDemoLabel').textContent=t.coquiDemo;
   $('coquiDemo').href='./coqui.html?lang='+lang.value;
+  $('menuLabel').textContent=t.menu.replace(/^☰ /,'');$('menuTitle').textContent=t.menuTitle;$('menuHelp').textContent=t.menuHelp;$('libraryLink').textContent=t.library;
 }
 lang.addEventListener('change',render);
+const menu=$('sideMenu'),shade=$('menuShade'),menuButton=$('openMenu');
+function setMenu(open){menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));shade.hidden=!open;menuButton.setAttribute('aria-expanded',String(open));if(open)$('closeMenu').focus();else menuButton.focus();}
+menuButton.addEventListener('click',()=>setMenu(true));$('closeMenu').addEventListener('click',()=>setMenu(false));shade.addEventListener('click',()=>setMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
 function fail(code,e){console.error('Blanco Books scanner:',code,e);errorCode=code;detail=(e&&e.name)?e.name:'';phase='error';render();}
 async function turnOff(){running=false;try{if(engine){engine.renderer?.setAnimationLoop(null);await engine.stop()}}catch(e){console.warn(e)}engine=null;$('frame').hidden=true;start.hidden=false;stop.hidden=true;start.disabled=false;phase='stopped';errorCode='';detail='';render();}
 start.addEventListener('click',async()=>{
@@ -70,6 +87,7 @@ start.addEventListener('click',async()=>{
  }catch(e){running=false;try{await engine?.stop()}catch(_){}engine=null;const code=e.code||(e.name==='NotAllowedError'||e.name==='PermissionDeniedError'?'denied':e.name==='NotFoundError'||e.name==='NotReadableError'?'camera':'error');fail(code,e);}finally{start.disabled=false;}
 });
 stop.addEventListener('click',turnOff);
+lang.value=new URLSearchParams(location.search).get('lang')==='en'?'en':'es';
 render();
 </script>
 </body></html>
