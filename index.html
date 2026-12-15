@@ -83,6 +83,36 @@
       cursor: pointer;
     }
 
+    /* Floral gallery background. The AR camera/video scene is untouched. */
+    #startScreen {
+      background-color:#f1ece2;
+      background-image:linear-gradient(rgba(245,244,237,.84),rgba(245,244,237,.88)),
+                       url("./gallery-floral-background.jpg");
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      color:#233645;
+    }
+    #startScreen > h1, .galleryHeading, #selectedArtworkHeading { color:#233645; }
+    #startScreen > p:first-of-type, .galleryHint { color:#465965; opacity:1; }
+    #specialAccessActions button, #backToArtworks {
+      color:#233645;
+      border-color:#50636c;
+      background:rgba(255,255,255,.68);
+    }
+    #specialAccessActions button:hover, #backToArtworks:hover { background:rgba(255,255,255,.95); }
+    #certificateAccess, #myARCollection {
+      background:rgba(255,255,255,.82) !important;
+      border-color:rgba(35,54,69,.24) !important;
+      color:#233645;
+    }
+    #certificateAccess label { color:#233645; }
+    #startScreen > div:last-child { color:#233645; }
+    #startScreen > div:last-child a { box-shadow:0 3px 15px rgba(33,51,61,.12); }
+    @media (max-width:540px){
+      #startScreen { background-position:center top; }
+    }
+
     /* Blanco Art House: artwork-first selection. Existing AR engine untouched. */
     #startScreen { overflow-y:auto; justify-content:flex-start; padding:32px 18px 44px; }
     #startScreen > h1 { margin:8px 0 6px; font-family:Georgia,serif; font-weight:400; font-size:clamp(30px,6vw,43px); }
