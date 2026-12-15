@@ -463,7 +463,8 @@ const galleryFallbackImages = {
   "El Lunatico": "/artwork-images/el-lunatico-acrylic.jpg",
   "Unfolding the Sky": "/artwork-images/unfolding-the-sky-acrylic.jpg",
   "Birth of Being": "/artwork-images/birth-of-being-acrylic.jpg",
-  "A Dream of Wings": "/artwork-images/a-dream-of-wings-acrylic.jpg"
+  "A Dream of Wings": "/artwork-images/a-dream-of-wings-acrylic.jpg",
+  "What Clouds Cannot Dim": "/artwork-images/What clouds cannot Dim.jpeg"
 };
 function showArtworkPicker(work) {
   if (!galleryWorks.includes(work) && work !== "__admin__" && work !== "__puzzles__") return;
@@ -504,9 +505,18 @@ function renderArtworkGallery(records) {
     if (!r || r.status !== "registered" || typeof r.image !== "string") continue;
     const match = galleryWorks.find(w => w.toLowerCase() === String(r.work || "").trim().toLowerCase()) ||
       (String(r.work || "").trim().toLowerCase() === "unflding the sky" ? "Unfolding the Sky" : null);
-    if (!match || registeredImages.has(match)) continue;
-    // Only display image paths served by this site's artwork folder.
-    if (/^\/artwork-images\/[a-z0-9._-]+$/i.test(r.image)) registeredImages.set(match, r.image);
+    if (!match) continue;
+    // Accept existing artwork filenames containing spaces, but reject path traversal.
+    const path = r.image.trim();
+    if (!path.startsWith("/artwork-images/") ||
+        path.includes("..") || path.includes("\\") ||
+        !/^\/artwork-images\/[^?#<>]+$/i.test(path)) continue;
+    const isPainting = String(r.format || "").trim().toLowerCase() === "painting";
+    const existing = registeredImages.get(match);
+    // A painting is preferred over a shirt, jacket, or other merchandise image.
+    if (!existing || (isPainting && !existing.isPainting)) {
+      registeredImages.set(match, {path, isPainting});
+    }
   }
   artworkGalleryGrid.replaceChildren();
   galleryWorks.forEach((work, i) => {
@@ -514,7 +524,7 @@ function renderArtworkGallery(records) {
     card.className = "artworkCard";
     card.type = "button";
     card.setAttribute("aria-label", "Select " + work);
-    const imagePath = registeredImages.get(work) || galleryFallbackImages[work];
+    const imagePath = registeredImages.get(work)?.path || galleryFallbackImages[work];
     if (imagePath) {
       const img = document.createElement("img");
       img.src = imagePath; img.alt = work; img.loading = i < 4 ? "eager" : "lazy";
