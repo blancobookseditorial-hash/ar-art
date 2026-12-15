@@ -82,7 +82,100 @@
       display: none;
       cursor: pointer;
     }
+
+
+.lang-switch{display:flex;gap:5px;align-items:center;justify-content:center;padding:5px;border:1px solid #9aa99a;border-radius:999px;background:#f9f6ed;box-shadow:0 2px 12px #223b3520;z-index:3}
+.lang-switch button{border:0;border-radius:999px;background:transparent;color:#25443c;font:700 13px Arial,sans-serif;min-width:48px;padding:9px 10px;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:#294b46;color:#fff;box-shadow:0 2px 7px #1d3c3433}
+.lang-switch button:focus-visible{outline:3px solid #d4983e;outline-offset:2px}
+
+/* Contrast fix for Admin/Puzzles in gallery, regardless of stylesheet order. */
+#startScreen #specialAccessActions button { color:#173f39 !important; background:#fffdf4 !important; border:2px solid #58786e !important; font-weight:700; box-shadow:0 3px 10px #213c3527; }
+#startScreen #specialAccessActions button:hover { background:#deece4 !important; }
+#startScreen #specialAccessActions button:focus-visible { outline:3px solid #b48a45; outline-offset:2px; }
+#startScreen .lang-switch {flex-shrink:0;margin:3px auto 16px}
+#startScreen {scroll-behavior:smooth}
+    /* Floral gallery background. The AR camera/video scene is untouched. */
+    #startScreen {
+      background-color:#f1ece2;
+      background-image:linear-gradient(rgba(245,244,237,.84),rgba(245,244,237,.88)),
+                       url("./gallery-floral-background.jpg");
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      color:#233645;
+    }
+    #startScreen > h1, .galleryHeading, #selectedArtworkHeading { color:#233645; }
+    #startScreen > p:first-of-type, .galleryHint { color:#465965; opacity:1; }
+    #specialAccessActions button, #backToArtworks {
+      color:#233645;
+      border-color:#50636c;
+      background:rgba(255,255,255,.68);
+    }
+    #specialAccessActions button:hover, #backToArtworks:hover { background:rgba(255,255,255,.95); }
+    #certificateAccess, #myARCollection {
+      background:rgba(255,255,255,.82) !important;
+      border-color:rgba(35,54,69,.24) !important;
+      color:#233645;
+    }
+    #certificateAccess label { color:#233645; }
+    #startScreen > div:last-child { color:#233645; }
+    #startScreen > div:last-child a { box-shadow:0 3px 15px rgba(33,51,61,.12); }
+    @media (max-width:540px){
+      #startScreen { background-position:center top; }
+    }
+
+    /* Blanco Art House: artwork-first selection. Existing AR engine untouched. */
+    #startScreen { overflow-y:auto; justify-content:flex-start; padding:32px 18px 44px; }
+    #startScreen > h1 { margin:8px 0 6px; font-family:Georgia,serif; font-weight:400; font-size:clamp(30px,6vw,43px); }
+    #startScreen > p:first-of-type { max-width:570px; line-height:1.55; opacity:.83; }
+    #artworkGallery { width:min(100%,1020px); margin:15px auto 5px; }
+    .galleryHeading { font-family:Georgia,serif; font-weight:400; font-size:clamp(23px,4vw,32px); margin:10px 0; }
+    .galleryHint { margin:0 0 22px; opacity:.77; font-size:14px; }
+    #artworkGalleryGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:16px; }
+    .artworkCard { appearance:none; display:flex; flex-direction:column; text-align:left; padding:0; border:1px solid #d9d3c788; border-radius:13px; overflow:hidden; background:#faf1e8; color:#172d40; cursor:pointer; min-height:252px; transition:transform .2s,box-shadow .2s; }
+    .artworkCard:focus-visible,.artworkCard:hover { outline:3px solid #eec884; outline-offset:2px; transform:translateY(-3px); box-shadow:0 15px 30px #0008; }
+    .artworkCard img { width:100%; aspect-ratio:4/5; height:auto; object-fit:cover; background:#d9e0df; display:block; }
+    .artworkCard .cardNoImage { display:flex; aspect-ratio:4/5; align-items:center; justify-content:center; background:linear-gradient(145deg,#243b4c,#557471); color:#fff3d3; font:italic 45px Georgia,serif; }
+    .artworkCard .cardTitle { display:block; font:400 17px/1.2 Georgia,serif; padding:13px 13px 4px; }
+    .artworkCard .cardAction { display:block; font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:700; padding:0 13px 15px; color:#286a70; margin-top:auto; }
+    #specialAccessActions { display:flex; gap:9px; flex-wrap:wrap; justify-content:center; margin:20px 0 10px; }
+    #specialAccessActions button,#backToArtworks { cursor:pointer; padding:10px 15px; background:transparent; color:#fff; border:1px solid #ffffff88; border-radius:50px; }
+    #specialAccessActions button:hover,#backToArtworks:hover { background:#ffffff22; }
+    #selectedArtworkHeading { margin:0 0 9px; font:400 26px Georgia,serif; text-align:center; }
+    #certificateAccess { border:1px solid #ffffff40; padding:20px; border-radius:16px; background:#ffffff12; }
+    #certificateAccess label { display:block; font-weight:700; font-size:14px; }
+    #certificateAccess input { color:#172d40; background:#fff; }
+    #artworkSelect { display:none!important; }
+    #rememberLabel { display:none; }
+    #startButton { display:none; background:#f8e7ca; color:#172d40; }
+    #backToArtworks { display:none; margin:16px auto 4px; }
+    #myARCollection { width:min(100%,520px); max-width:520px!important; }
+    @media (max-width:540px){ #artworkGalleryGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; } .artworkCard { min-height:205px; } .artworkCard .cardTitle { font-size:15px; } #startScreen { padding:20px 13px 32px; } }
   </style>
+  <script>
+(function(){
+const STORAGE='blanco-art-house-language-v1';
+const dict={"ar.intro": {"en": "An exclusive Augmented Reality experience for Blanco Art House collectors.", "es": "Una experiencia exclusiva de realidad aumentada para coleccionistas de Blanco Art House."}, "ar.savedTitle": {"en": "My AR Collection", "es": "Mi colección AR"}, "ar.savedSubtitle": {"en": "Your saved Blanco Art House experiences", "es": "Tus experiencias de Blanco Art House guardadas"}, "ar.addArtwork": {"en": "+ Add Another Artwork", "es": "+ Añadir otra obra"}, "ar.galleryTitle": {"en": "Discover your artwork", "es": "Descubre tu obra"}, "ar.galleryHint": {"en": "Select the painting you own to unlock its augmented reality experience.", "es": "Selecciona tu pintura para desbloquear su experiencia de realidad aumentada."}, "ar.admin": {"en": "Administrator Access", "es": "Acceso de administrador"}, "ar.puzzles": {"en": "Puzzles", "es": "Rompecabezas"}, "ar.artTitle": {"en": "Artwork Title", "es": "Título de la obra"}, "ar.certNumber": {"en": "Certificate Number", "es": "Número de certificado"}, "ar.certPlaceholder": {"en": "Enter your certificate number", "es": "Introduce el número de tu certificado"}, "ar.remember": {"en": "Remember My AR Access on This Device", "es": "Recordar mi acceso AR en este dispositivo"}, "ar.start": {"en": "Start AR Experience", "es": "Iniciar experiencia AR"}, "ar.back": {"en": "← Back to gallery", "es": "← Volver a la galería"}, "ar.camera": {"en": "Allow camera access when prompted.", "es": "Permite el acceso a la cámara cuando se solicite."}, "ar.help": {"en": "We're Here to Help!", "es": "¡Estamos aquí para ayudarte!"}, "ar.helpText": {"en": "Have questions about your artwork, certificate, or AR experience? Need assistance or simply want to share your feedback? We'd love to hear from you! We're always happy to help.", "es": "¿Tienes preguntas sobre tu obra, certificado o experiencia AR? ¿Necesitas ayuda o deseas enviarnos tus comentarios? ¡Nos encantará escucharte!"}, "ar.contact": {"en": "Contact Us", "es": "Contáctanos"}, "ar.tagline": {"en": "Blanco Art House · Made with love, shared with you.", "es": "Blanco Art House · Hecho con amor, compartido contigo."}, "ar.instruction": {"en": "Point your camera at your artwork", "es": "Apunta la cámara a tu pintura"}, "ar.sound": {"en": "Tap here to enable sound", "es": "Toca aquí para activar el sonido"}, "ar.selectAction": {"en": "Select artwork →", "es": "Seleccionar obra →"}, "ar.selectAccessible": {"en": "Select ", "es": "Seleccionar "}, "ar.savedView": {"en": "View ", "es": "Ver "}, "ar.registryError": {"en": "Unable to load artworks. Please try again.", "es": "No se pudieron cargar las obras. Inténtalo nuevamente."}, "ar.savedError": {"en": "Saved access unavailable. Please enter your certificate again.", "es": "El acceso guardado no está disponible. Introduce tu certificado nuevamente."}, "ar.required": {"en": "Please select an artwork and enter your certificate number.", "es": "Selecciona una obra e introduce su número de certificado."}, "ar.verifying": {"en": "Verifying access...", "es": "Verificando acceso..."}, "ar.invalid": {"en": "Invalid access code. Please try again.", "es": "Código de acceso incorrecto. Inténtalo de nuevo."}, "ar.verificationError": {"en": "Unable to verify access. Please try again.", "es": "No se pudo verificar el acceso. Inténtalo nuevamente."}, "ar.missingCert": {"en": "Certificate not found for the selected artwork.", "es": "No se encontró el certificado para la obra seleccionada."}};
+window.BlancoI18n={
+  lang:'en',
+  t(k){const d=dict[k];return d?(d[this.lang]||d.en):k},
+  apply(){
+    document.documentElement.lang=this.lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=this.t(el.dataset.i18n)});
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{el.placeholder=this.t(el.dataset.i18nPlaceholder)});
+    document.querySelectorAll('.lang-switch [data-lang]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.lang===this.lang)));
+    document.dispatchEvent(new CustomEvent('blanco-language-change',{detail:{lang:this.lang}}));
+  },
+  set(v){if(v!=='es'&&v!=='en')return;this.lang=v;try{localStorage.setItem(STORAGE,v)}catch(e){}this.apply()}
+};
+try{window.BlancoI18n.lang=localStorage.getItem(STORAGE)==='es'?'es':'en'}catch(e){}
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.lang-switch [data-lang]').forEach(b=>b.addEventListener('click',()=>window.BlancoI18n.set(b.dataset.lang)));
+ window.BlancoI18n.apply();
+});
+})();
+</script>
 </head>
 
 <body>
@@ -90,77 +183,77 @@
   <!-- Pantalla de inicio para el cliente -->
   <div id="startScreen">
 
+<nav class="lang-switch" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></nav>
     <h1>Blanco Art House</h1>
 
-   <p>
-  An exclusive Augmented Reality experience<br>
-  for Blanco Art House collectors.
-</p>
+   <p data-i18n="ar.intro">An exclusive Augmented Reality experience for Blanco Art House collectors.</p>
 
 <section id="myARCollection" style="display:none; max-width:340px; margin:20px auto; padding:18px; border:1px solid rgba(255,255,255,0.25); border-radius:12px; text-align:center;">
-  <h2 style="font-size:20px; margin:0 0 8px;">My AR Collection</h2>
-  <p style="font-size:13px; opacity:0.8;">Your saved Blanco Art House experiences</p>
+  <h2 data-i18n="ar.savedTitle" style="font-size:20px; margin:0 0 8px;">My AR Collection</h2>
+  <p data-i18n="ar.savedSubtitle" style="font-size:13px; opacity:0.8;">Your saved Blanco Art House experiences</p>
   <div id="savedArtworkList"></div>
   <button type="button" id="addAnotherArtwork" style="margin-top:14px; padding:10px 16px;">
-    + Add Another Artwork
+    <span data-i18n="ar.addArtwork">+ Add Another Artwork</span>
   </button>
 </section>
 
+    <!-- Gallery: choose a picture before entering the certificate. -->
+    <section id="artworkGallery" aria-label="Choose your artwork">
+      <h2 class="galleryHeading" data-i18n="ar.galleryTitle">Discover your artwork</h2>
+      <p class="galleryHint" data-i18n="ar.galleryHint">Select the painting you own to unlock its augmented reality experience.</p>
+      <div id="artworkGalleryGrid"></div>
+      <div id="specialAccessActions">
+        <button type="button" data-special="__admin__"><span data-i18n="ar.admin">Administrator Access</span></button>
+        <button type="button" data-special="__puzzles__"><span data-i18n="ar.puzzles">Puzzles</span></button>
+      </div>
+    </section>
+
     <!-- Certificate access form -->
-<div id="certificateAccess" style="width:100%; max-width:340px; margin:20px auto; text-align:left;">
-  <label for="artworkSelect">Artwork Title</label>
+<div id="certificateAccess" style="display:none; width:100%; max-width:390px; margin:20px auto; text-align:left;">
+  <h2 id="selectedArtworkHeading"></h2>
+  <label for="artworkSelect" data-i18n="ar.artTitle">Artwork Title</label>
   <select id="artworkSelect" style="width:100%; padding:12px; margin:8px 0 16px; border-radius:8px;">
     <option value="">Select your artwork</option>
   </select>
 
-  <label for="certificateCode">Certificate Number</label>
+  <label for="certificateCode" data-i18n="ar.certNumber">Certificate Number</label>
   <input id="certificateCode" type="text" autocomplete="off"
-    placeholder="Enter your certificate number"
+    data-i18n-placeholder="ar.certPlaceholder" placeholder="Enter your certificate number"
     style="width:100%; box-sizing:border-box; padding:12px; margin-top:8px; border-radius:8px;">
 
   <p id="accessMessage" role="status" aria-live="polite" style="font-size:14px; min-height:20px;"></p>
 </div>
     
-<label style="display:flex; align-items:center; justify-content:center; gap:10px; margin:18px auto; font-size:13px; cursor:pointer;">
+<label id="rememberLabel" style="display:none; align-items:center; justify-content:center; gap:10px; margin:18px auto; font-size:13px; cursor:pointer;">
   <input type="checkbox" id="rememberARAccess" checked style="width:18px; height:18px; accent-color:#ffffff;">
-  <span>Remember My AR Access on This Device</span>
+  <span data-i18n="ar.remember">Remember My AR Access on This Device</span>
 </label>
 
     <button id="startButton">
-      Start AR Experience
+      <span data-i18n="ar.start">Start AR Experience</span>
     </button>
 
-    <p style="font-size:12px; opacity:0.7; margin-top:20px;">
-      Permite el acceso a la camara cuando te lo pida.
-    </p>
+    <button id="backToArtworks" type="button"><span data-i18n="ar.back">← Back to gallery</span></button>
+
+    <p data-i18n="ar.camera" style="font-size:12px; opacity:0.85; margin-top:20px;">Allow camera access when prompted.</p>
 
 <div style="max-width:340px; margin:28px auto 0; padding:20px 16px; border-top:1px solid rgba(255,255,255,0.25); text-align:center;">
-  <h3 style="margin:0 0 12px;">We're Here to Help!</h3>
-  <p style="font-size:13px; line-height:1.6; margin:0 0 16px;">
-    Have questions about your artwork, certificate, or AR experience?
-    Need assistance or simply want to share your feedback?
-    We'd love to hear from you! We're always happy to help.
-  </p>
+  <h3 data-i18n="ar.help" style="margin:0 0 12px;">We're Here to Help!</h3>
+  <p data-i18n="ar.helpText" style="font-size:13px; line-height:1.6; margin:0 0 16px;">Have questions about your artwork, certificate, or AR experience? Need assistance or simply want to share your feedback? We'd love to hear from you! We're always happy to help.</p>
   <a href="mailto:blancobookseditorial@gmail.com?subject=Blanco%20Art%20House%20-%20Customer%20Support"
      style="display:inline-block; padding:12px 24px; background:#ffffff; color:#222222; text-decoration:none; border-radius:8px; font-weight:bold;">
-    Contact Us
+    <span data-i18n="ar.contact">Contact Us</span>
   </a>
-  <p style="font-size:11px; opacity:0.65; margin-top:16px;">
-    Blanco Art House · Made with love, shared with you.
-  </p>
+  <p data-i18n="ar.tagline" style="font-size:11px; opacity:0.75; margin-top:16px;">Blanco Art House · Made with love, shared with you.</p>
 </div>
 
   </div>
 
   <!-- Instrucciones mientras busca -->
-  <div id="instructions">
-    Apunta la camara a uno de los cuadros
-  </div>
+  <div id="instructions" data-i18n="ar.instruction">Point your camera at your artwork</div>
 
   <!-- Aviso de sonido (una sola vez) -->
-  <div id="soundPrompt">
-    Toca aqui para activar el sonido
-  </div>
+  <div id="soundPrompt" data-i18n="ar.sound">Tap here to enable sound</div>
 
 
   <a-scene
@@ -405,6 +498,118 @@ const myARCollection = document.querySelector("#myARCollection");
 const savedArtworkList = document.querySelector("#savedArtworkList");
 const addAnotherArtworkButton = document.querySelector("#addAnotherArtwork");
 const certificateAccessForm = document.querySelector("#certificateAccess");
+const artworkGallery = document.querySelector("#artworkGallery");
+const artworkGalleryGrid = document.querySelector("#artworkGalleryGrid");
+const selectedArtworkHeading = document.querySelector("#selectedArtworkHeading");
+const backToArtworksButton = document.querySelector("#backToArtworks");
+const rememberLabel = document.querySelector("#rememberLabel");
+// These seven titles correspond exactly to the seven MindAR targets.
+const galleryWorks = [
+  "Anatomia de una isla", "Seths Dreams", "El Lunatico",
+  "Unfolding the Sky", "Birth of Being", "A Dream of Wings",
+  "What Clouds Cannot Dim"
+];
+const galleryFallbackImages = {
+  "Anatomia de una isla": "/artwork-images/Anatomia-de-una-isla-shirt.jpeg",
+  "El Lunatico": "/artwork-images/el-lunatico-acrylic.jpg",
+  "Unfolding the Sky": "/artwork-images/unfolding-the-sky-acrylic.jpg",
+  "Birth of Being": "/artwork-images/birth-of-being-acrylic.jpg",
+  "A Dream of Wings": "/artwork-images/a-dream-of-wings-acrylic.jpg",
+  "What Clouds Cannot Dim": "/artwork-images/What clouds cannot Dim.jpeg"
+};
+function showArtworkPicker(work) {
+  if (!galleryWorks.includes(work) && work !== "__admin__" && work !== "__puzzles__") return;
+  if (![...artworkSelect.options].some(option => option.value === work)) {
+    artworkSelect.add(new Option(work, work));
+  }
+  artworkSelect.value = work;
+  certificateCode.value = "";
+  accessMessage.textContent = "";
+  selectedArtworkHeading.textContent = work === "__admin__" ? BlancoI18n.t("ar.admin") :
+    work === "__puzzles__" ? BlancoI18n.t("ar.puzzles") : work;
+  artworkGallery.style.display = "none";
+  myARCollection.style.display = "none";
+  certificateAccessForm.style.display = "block";
+  rememberLabel.style.display = (work === "__admin__" || work === "__puzzles__") ? "none" : "flex";
+  startButton.style.display = "block";
+  backToArtworksButton.style.display = "block";
+  certificateAccessForm.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+function showArtworkGallery() {
+  artworkGallery.style.display = "block";
+  certificateAccessForm.style.display = "none";
+  startButton.style.display = "none";
+  rememberLabel.style.display = "none";
+  backToArtworksButton.style.display = "none";
+  certificateCode.value = "";
+  accessMessage.textContent = "";
+  artworkSelect.value = "";
+  if (savedArtworkList && savedArtworkList.children.length) myARCollection.style.display = "block";
+}
+backToArtworksButton.addEventListener("click", showArtworkGallery);
+document.querySelectorAll("[data-special]").forEach(button => {
+  button.addEventListener("click", () => showArtworkPicker(button.dataset.special));
+});
+function renderArtworkGallery(records) {
+  const registeredImages = new Map();
+  for (const r of records) {
+    if (!r || r.status !== "registered" || typeof r.image !== "string") continue;
+    const match = galleryWorks.find(w => w.toLowerCase() === String(r.work || "").trim().toLowerCase()) ||
+      (String(r.work || "").trim().toLowerCase() === "unflding the sky" ? "Unfolding the Sky" : null);
+    if (!match) continue;
+    // Accept existing artwork filenames containing spaces, but reject path traversal.
+    const path = r.image.trim();
+    if (!path.startsWith("/artwork-images/") ||
+        path.includes("..") || path.includes("\\") ||
+        !/^\/artwork-images\/[^?#<>]+$/i.test(path)) continue;
+    const isPainting = String(r.format || "").trim().toLowerCase() === "painting";
+    const existing = registeredImages.get(match);
+    // A painting is preferred over a shirt, jacket, or other merchandise image.
+    if (!existing || (isPainting && !existing.isPainting)) {
+      registeredImages.set(match, {path, isPainting});
+    }
+  }
+  artworkGalleryGrid.replaceChildren();
+  galleryWorks.forEach((work, i) => {
+    const card = document.createElement("button");
+    card.className = "artworkCard";
+    card.type = "button";
+    card.dataset.work = work;
+    card.setAttribute("aria-label", BlancoI18n.t("ar.selectAccessible") + work);
+    const imagePath = registeredImages.get(work)?.path || galleryFallbackImages[work];
+    if (imagePath) {
+      const img = document.createElement("img");
+      img.src = imagePath; img.alt = work; img.loading = i < 4 ? "eager" : "lazy";
+      img.addEventListener("error", () => {
+        const placeholder = document.createElement("span");
+        placeholder.className = "cardNoImage";
+        placeholder.textContent = "✦";
+        img.replaceWith(placeholder);
+      }, {once:true});
+      card.appendChild(img);
+    } else {
+      const placeholder = document.createElement("span");
+      placeholder.className = "cardNoImage";
+      placeholder.textContent = "✦";
+      card.appendChild(placeholder);
+    }
+    const name = document.createElement("span"); name.className = "cardTitle"; name.textContent = work;
+    const action = document.createElement("span"); action.className = "cardAction"; action.textContent = BlancoI18n.t("ar.selectAction");
+    card.append(name, action);
+    card.addEventListener("click", () => showArtworkPicker(work));
+    artworkGalleryGrid.appendChild(card);
+  });
+}
+renderArtworkGallery([]);
+document.addEventListener("blanco-language-change", () => {
+ document.querySelectorAll(".artworkCard").forEach(card=>{
+   card.setAttribute("aria-label", BlancoI18n.t("ar.selectAccessible")+card.dataset.work);
+   const action=card.querySelector(".cardAction");if(action)action.textContent=BlancoI18n.t("ar.selectAction");
+ });
+ savedArtworkList.querySelectorAll("button[data-work]").forEach(b=>b.textContent=BlancoI18n.t("ar.savedView")+b.dataset.work);
+ if (artworkSelect.value==="__admin__")selectedArtworkHeading.textContent=BlancoI18n.t("ar.admin");
+ else if(artworkSelect.value==="__puzzles__")selectedArtworkHeading.textContent=BlancoI18n.t("ar.puzzles");
+});
 
 function readSavedARAccess() {
   try {
@@ -421,14 +626,8 @@ function readSavedARAccess() {
 
 if (addAnotherArtworkButton && certificateAccessForm) {
   addAnotherArtworkButton.addEventListener("click", () => {
-    certificateAccessForm.style.display = "block";
-    artworkSelect.value = "";
-    certificateCode.value = "";
-    accessMessage.textContent = "";
-    certificateAccessForm.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
+    showArtworkGallery();
+    artworkGallery.scrollIntoView({behavior:"smooth", block:"start"});
   });
 }
 
@@ -472,7 +671,8 @@ async function loadSavedARCollection() {
 
       const artworkButton = document.createElement("button");
       artworkButton.type = "button";
-      artworkButton.textContent = "View " + result.work;
+      artworkButton.dataset.work = result.work;
+      artworkButton.textContent = BlancoI18n.t("ar.savedView") + result.work;
       artworkButton.style.cssText =
         "display:block;width:100%;margin:10px 0;padding:12px;border-radius:8px;cursor:pointer;";
 
@@ -495,8 +695,8 @@ async function loadSavedARCollection() {
             recheck.allowedArtworks.length !== 1 ||
             recheck.allowedArtworks[0] !== recheck.work) {
           accessMessage.textContent =
-            "Saved access unavailable. Please enter your certificate again.";
-          certificateAccessForm.style.display = "block";
+            BlancoI18n.t("ar.savedError");
+          showArtworkPicker(result.work);
           myARCollection.style.display = "none";
           return;
         }
@@ -521,6 +721,7 @@ async function loadSavedARCollection() {
   if (savedArtworkList.children.length > 0) {
     myARCollection.style.display = "block";
     certificateAccessForm.style.display = "none";
+    artworkGallery.style.display = "block";
   } else {
     myARCollection.style.display = "none";
   }
@@ -581,6 +782,7 @@ async function loadCertificateRegistry() {
 
     const data = await response.json();
     certificateRecords = Array.isArray(data.records) ? data.records : [];
+    renderArtworkGallery(certificateRecords);
 
     const names = [...new Set(
       certificateRecords
@@ -590,6 +792,7 @@ async function loadCertificateRegistry() {
     )].sort((a, b) => a.localeCompare(b));
 
     
+const previouslySelected = artworkSelect.value;
 artworkSelect.replaceChildren(
   new Option("Select your artwork", ""),
   new Option("Administrator Access", "__admin__"),
@@ -600,11 +803,15 @@ artworkSelect.replaceChildren(
     names.forEach(name => {
       artworkSelect.add(new Option(name, name));
     });
+    if (previouslySelected && ![...artworkSelect.options].some(o => o.value === previouslySelected)) {
+      artworkSelect.add(new Option(previouslySelected, previouslySelected));
+    }
+    if (previouslySelected) artworkSelect.value = previouslySelected;
 
     accessMessage.textContent = "";
   } catch (error) {
     console.error("Certificate registry:", error);
-    accessMessage.textContent = "Unable to load artworks. Please try again.";
+    accessMessage.textContent = BlancoI18n.t("ar.registryError");
   }
 }
 
@@ -615,7 +822,7 @@ loadCertificateRegistry();
 
   if (!selectedArtwork || !enteredCode) {
     accessMessage.textContent =
-      "Please select an artwork and enter your certificate number.";
+      BlancoI18n.t("ar.required");
     return;
   }
 
@@ -624,7 +831,7 @@ if (selectedArtwork === "__admin__" || selectedArtwork === "__puzzles__") {
   const accessType =
     selectedArtwork === "__admin__" ? "admin" : "puzzles";
 
-  accessMessage.textContent = "Verifying access...";
+  accessMessage.textContent = BlancoI18n.t("ar.verifying");
 
   try {
     const response = await fetch(
@@ -649,7 +856,7 @@ if (selectedArtwork === "__admin__" || selectedArtwork === "__puzzles__") {
       !Array.isArray(result.allowedArtworks)
     ) {
       accessMessage.textContent =
-        "Invalid access code. Please try again.";
+        BlancoI18n.t("ar.invalid");
       return;
     }
 
@@ -659,7 +866,7 @@ if (selectedArtwork === "__admin__" || selectedArtwork === "__puzzles__") {
   } catch (error) {
     console.error("AR access verification:", error);
     accessMessage.textContent =
-      "Unable to verify access. Please try again.";
+      BlancoI18n.t("ar.verificationError");
     return;
   }
 
@@ -673,7 +880,7 @@ if (selectedArtwork === "__admin__" || selectedArtwork === "__puzzles__") {
 
   if (!matchingCertificate) {
     accessMessage.textContent =
-      "Certificate not found for the selected artwork.";
+      BlancoI18n.t("ar.missingCert");
     return;
   }
 
