@@ -82,6 +82,34 @@
       display: none;
       cursor: pointer;
     }
+
+    /* Blanco Art House: artwork-first selection. Existing AR engine untouched. */
+    #startScreen { overflow-y:auto; justify-content:flex-start; padding:32px 18px 44px; }
+    #startScreen > h1 { margin:8px 0 6px; font-family:Georgia,serif; font-weight:400; font-size:clamp(30px,6vw,43px); }
+    #startScreen > p:first-of-type { max-width:570px; line-height:1.55; opacity:.83; }
+    #artworkGallery { width:min(100%,1020px); margin:15px auto 5px; }
+    .galleryHeading { font-family:Georgia,serif; font-weight:400; font-size:clamp(23px,4vw,32px); margin:10px 0; }
+    .galleryHint { margin:0 0 22px; opacity:.77; font-size:14px; }
+    #artworkGalleryGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:16px; }
+    .artworkCard { appearance:none; display:flex; flex-direction:column; text-align:left; padding:0; border:1px solid #d9d3c788; border-radius:13px; overflow:hidden; background:#faf1e8; color:#172d40; cursor:pointer; min-height:252px; transition:transform .2s,box-shadow .2s; }
+    .artworkCard:focus-visible,.artworkCard:hover { outline:3px solid #eec884; outline-offset:2px; transform:translateY(-3px); box-shadow:0 15px 30px #0008; }
+    .artworkCard img { width:100%; aspect-ratio:4/5; height:auto; object-fit:cover; background:#d9e0df; display:block; }
+    .artworkCard .cardNoImage { display:flex; aspect-ratio:4/5; align-items:center; justify-content:center; background:linear-gradient(145deg,#243b4c,#557471); color:#fff3d3; font:italic 45px Georgia,serif; }
+    .artworkCard .cardTitle { display:block; font:400 17px/1.2 Georgia,serif; padding:13px 13px 4px; }
+    .artworkCard .cardAction { display:block; font-size:11px; letter-spacing:.09em; text-transform:uppercase; font-weight:700; padding:0 13px 15px; color:#286a70; margin-top:auto; }
+    #specialAccessActions { display:flex; gap:9px; flex-wrap:wrap; justify-content:center; margin:20px 0 10px; }
+    #specialAccessActions button,#backToArtworks { cursor:pointer; padding:10px 15px; background:transparent; color:#fff; border:1px solid #ffffff88; border-radius:50px; }
+    #specialAccessActions button:hover,#backToArtworks:hover { background:#ffffff22; }
+    #selectedArtworkHeading { margin:0 0 9px; font:400 26px Georgia,serif; text-align:center; }
+    #certificateAccess { border:1px solid #ffffff40; padding:20px; border-radius:16px; background:#ffffff12; }
+    #certificateAccess label { display:block; font-weight:700; font-size:14px; }
+    #certificateAccess input { color:#172d40; background:#fff; }
+    #artworkSelect { display:none!important; }
+    #rememberLabel { display:none; }
+    #startButton { display:none; background:#f8e7ca; color:#172d40; }
+    #backToArtworks { display:none; margin:16px auto 4px; }
+    #myARCollection { width:min(100%,520px); max-width:520px!important; }
+    @media (max-width:540px){ #artworkGalleryGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; } .artworkCard { min-height:205px; } .artworkCard .cardTitle { font-size:15px; } #startScreen { padding:20px 13px 32px; } }
   </style>
 </head>
 
@@ -106,8 +134,20 @@
   </button>
 </section>
 
+    <!-- Gallery: choose a picture before entering the certificate. -->
+    <section id="artworkGallery" aria-label="Choose your artwork">
+      <h2 class="galleryHeading">Discover your artwork</h2>
+      <p class="galleryHint">Select the painting you own to unlock its augmented reality experience.</p>
+      <div id="artworkGalleryGrid"></div>
+      <div id="specialAccessActions">
+        <button type="button" data-special="__admin__">Administrator Access</button>
+        <button type="button" data-special="__puzzles__">Puzzles</button>
+      </div>
+    </section>
+
     <!-- Certificate access form -->
-<div id="certificateAccess" style="width:100%; max-width:340px; margin:20px auto; text-align:left;">
+<div id="certificateAccess" style="display:none; width:100%; max-width:390px; margin:20px auto; text-align:left;">
+  <h2 id="selectedArtworkHeading"></h2>
   <label for="artworkSelect">Artwork Title</label>
   <select id="artworkSelect" style="width:100%; padding:12px; margin:8px 0 16px; border-radius:8px;">
     <option value="">Select your artwork</option>
@@ -121,7 +161,7 @@
   <p id="accessMessage" role="status" aria-live="polite" style="font-size:14px; min-height:20px;"></p>
 </div>
     
-<label style="display:flex; align-items:center; justify-content:center; gap:10px; margin:18px auto; font-size:13px; cursor:pointer;">
+<label id="rememberLabel" style="display:none; align-items:center; justify-content:center; gap:10px; margin:18px auto; font-size:13px; cursor:pointer;">
   <input type="checkbox" id="rememberARAccess" checked style="width:18px; height:18px; accent-color:#ffffff;">
   <span>Remember My AR Access on This Device</span>
 </label>
@@ -129,6 +169,8 @@
     <button id="startButton">
       Start AR Experience
     </button>
+
+    <button id="backToArtworks" type="button">← Back to gallery</button>
 
     <p style="font-size:12px; opacity:0.7; margin-top:20px;">
       Permite el acceso a la camara cuando te lo pida.
@@ -405,6 +447,98 @@ const myARCollection = document.querySelector("#myARCollection");
 const savedArtworkList = document.querySelector("#savedArtworkList");
 const addAnotherArtworkButton = document.querySelector("#addAnotherArtwork");
 const certificateAccessForm = document.querySelector("#certificateAccess");
+const artworkGallery = document.querySelector("#artworkGallery");
+const artworkGalleryGrid = document.querySelector("#artworkGalleryGrid");
+const selectedArtworkHeading = document.querySelector("#selectedArtworkHeading");
+const backToArtworksButton = document.querySelector("#backToArtworks");
+const rememberLabel = document.querySelector("#rememberLabel");
+// These seven titles correspond exactly to the seven MindAR targets.
+const galleryWorks = [
+  "Anatomia de una isla", "Seths Dreams", "El Lunatico",
+  "Unfolding the Sky", "Birth of Being", "A Dream of Wings",
+  "What Clouds Cannot Dim"
+];
+const galleryFallbackImages = {
+  "Anatomia de una isla": "/artwork-images/Anatomia-de-una-isla-shirt.jpeg",
+  "El Lunatico": "/artwork-images/el-lunatico-acrylic.jpg",
+  "Unfolding the Sky": "/artwork-images/unfolding-the-sky-acrylic.jpg",
+  "Birth of Being": "/artwork-images/birth-of-being-acrylic.jpg",
+  "A Dream of Wings": "/artwork-images/a-dream-of-wings-acrylic.jpg"
+};
+function showArtworkPicker(work) {
+  if (!galleryWorks.includes(work) && work !== "__admin__" && work !== "__puzzles__") return;
+  if (![...artworkSelect.options].some(option => option.value === work)) {
+    artworkSelect.add(new Option(work, work));
+  }
+  artworkSelect.value = work;
+  certificateCode.value = "";
+  accessMessage.textContent = "";
+  selectedArtworkHeading.textContent = work === "__admin__" ? "Administrator Access" :
+    work === "__puzzles__" ? "Puzzles" : work;
+  artworkGallery.style.display = "none";
+  myARCollection.style.display = "none";
+  certificateAccessForm.style.display = "block";
+  rememberLabel.style.display = (work === "__admin__" || work === "__puzzles__") ? "none" : "flex";
+  startButton.style.display = "block";
+  backToArtworksButton.style.display = "block";
+  certificateAccessForm.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+function showArtworkGallery() {
+  artworkGallery.style.display = "block";
+  certificateAccessForm.style.display = "none";
+  startButton.style.display = "none";
+  rememberLabel.style.display = "none";
+  backToArtworksButton.style.display = "none";
+  certificateCode.value = "";
+  accessMessage.textContent = "";
+  artworkSelect.value = "";
+  if (savedArtworkList && savedArtworkList.children.length) myARCollection.style.display = "block";
+}
+backToArtworksButton.addEventListener("click", showArtworkGallery);
+document.querySelectorAll("[data-special]").forEach(button => {
+  button.addEventListener("click", () => showArtworkPicker(button.dataset.special));
+});
+function renderArtworkGallery(records) {
+  const registeredImages = new Map();
+  for (const r of records) {
+    if (!r || r.status !== "registered" || typeof r.image !== "string") continue;
+    const match = galleryWorks.find(w => w.toLowerCase() === String(r.work || "").trim().toLowerCase()) ||
+      (String(r.work || "").trim().toLowerCase() === "unflding the sky" ? "Unfolding the Sky" : null);
+    if (!match || registeredImages.has(match)) continue;
+    // Only display image paths served by this site's artwork folder.
+    if (/^\/artwork-images\/[a-z0-9._-]+$/i.test(r.image)) registeredImages.set(match, r.image);
+  }
+  artworkGalleryGrid.replaceChildren();
+  galleryWorks.forEach((work, i) => {
+    const card = document.createElement("button");
+    card.className = "artworkCard";
+    card.type = "button";
+    card.setAttribute("aria-label", "Select " + work);
+    const imagePath = registeredImages.get(work) || galleryFallbackImages[work];
+    if (imagePath) {
+      const img = document.createElement("img");
+      img.src = imagePath; img.alt = work; img.loading = i < 4 ? "eager" : "lazy";
+      img.addEventListener("error", () => {
+        const placeholder = document.createElement("span");
+        placeholder.className = "cardNoImage";
+        placeholder.textContent = "✦";
+        img.replaceWith(placeholder);
+      }, {once:true});
+      card.appendChild(img);
+    } else {
+      const placeholder = document.createElement("span");
+      placeholder.className = "cardNoImage";
+      placeholder.textContent = "✦";
+      card.appendChild(placeholder);
+    }
+    const name = document.createElement("span"); name.className = "cardTitle"; name.textContent = work;
+    const action = document.createElement("span"); action.className = "cardAction"; action.textContent = "Select artwork →";
+    card.append(name, action);
+    card.addEventListener("click", () => showArtworkPicker(work));
+    artworkGalleryGrid.appendChild(card);
+  });
+}
+renderArtworkGallery([]);
 
 function readSavedARAccess() {
   try {
@@ -421,14 +555,8 @@ function readSavedARAccess() {
 
 if (addAnotherArtworkButton && certificateAccessForm) {
   addAnotherArtworkButton.addEventListener("click", () => {
-    certificateAccessForm.style.display = "block";
-    artworkSelect.value = "";
-    certificateCode.value = "";
-    accessMessage.textContent = "";
-    certificateAccessForm.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
+    showArtworkGallery();
+    artworkGallery.scrollIntoView({behavior:"smooth", block:"start"});
   });
 }
 
@@ -496,7 +624,7 @@ async function loadSavedARCollection() {
             recheck.allowedArtworks[0] !== recheck.work) {
           accessMessage.textContent =
             "Saved access unavailable. Please enter your certificate again.";
-          certificateAccessForm.style.display = "block";
+          showArtworkPicker(result.work);
           myARCollection.style.display = "none";
           return;
         }
@@ -521,6 +649,7 @@ async function loadSavedARCollection() {
   if (savedArtworkList.children.length > 0) {
     myARCollection.style.display = "block";
     certificateAccessForm.style.display = "none";
+    artworkGallery.style.display = "block";
   } else {
     myARCollection.style.display = "none";
   }
@@ -581,6 +710,7 @@ async function loadCertificateRegistry() {
 
     const data = await response.json();
     certificateRecords = Array.isArray(data.records) ? data.records : [];
+    renderArtworkGallery(certificateRecords);
 
     const names = [...new Set(
       certificateRecords
@@ -590,6 +720,7 @@ async function loadCertificateRegistry() {
     )].sort((a, b) => a.localeCompare(b));
 
     
+const previouslySelected = artworkSelect.value;
 artworkSelect.replaceChildren(
   new Option("Select your artwork", ""),
   new Option("Administrator Access", "__admin__"),
@@ -600,6 +731,10 @@ artworkSelect.replaceChildren(
     names.forEach(name => {
       artworkSelect.add(new Option(name, name));
     });
+    if (previouslySelected && ![...artworkSelect.options].some(o => o.value === previouslySelected)) {
+      artworkSelect.add(new Option(previouslySelected, previouslySelected));
+    }
+    if (previouslySelected) artworkSelect.value = previouslySelected;
 
     accessMessage.textContent = "";
   } catch (error) {
