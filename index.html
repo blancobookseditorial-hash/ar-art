@@ -98,14 +98,19 @@
     /* Floral gallery background. The AR camera/video scene is untouched. */
     #startScreen {
       background-color:#f1ece2;
-      background-image:linear-gradient(rgba(245,244,237,.84),rgba(245,244,237,.88)),
-                       url("./gallery-floral-background.jpg");
+      background-image:linear-gradient(rgba(245,244,237,.14),rgba(245,244,237,.20)),
+                       url("/gallery-floral-background.jpg");
       background-size:cover;
       background-position:center;
       background-repeat:no-repeat;
       color:#233645;
     }
-    #startScreen > h1, .galleryHeading, #selectedArtworkHeading { color:#233645; }
+    /* Subtle readable text support without obscuring the original floral artwork. */
+    #startScreen > h1, .galleryHeading, #selectedArtworkHeading { color:#233645; text-shadow:0 1px 8px rgba(252,250,244,.95); }
+    #startScreen > p:first-of-type, .galleryHint { text-shadow:0 1px 5px rgba(252,250,244,.95); }
+    #artworkGallery { background:rgba(250,247,238,.12); border-radius:16px; }
+    #startScreen > div:last-child { background:rgba(250,247,238,.55); border-radius:14px; padding:20px 16px; backdrop-filter:blur(2px); }
+    @media (max-width:540px){ #startScreen { background-position:center center; } }
     #startScreen > p:first-of-type, .galleryHint { color:#465965; opacity:1; }
     #specialAccessActions button, #backToArtworks {
       color:#233645;
