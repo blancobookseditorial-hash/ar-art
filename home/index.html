@@ -43,6 +43,25 @@ header .artist{color:#435650}
 .etsy-choice p{color:#435650}
 .etsy-choice .action{color:#215d53}
 @media (max-width:700px){header{flex-wrap:wrap}.lang-switch{margin-left:auto}}
+
+/* Floral canvas: reveal the artwork instead of covering it with solid panels. */
+.frame{
+  background:rgba(248,246,240,.20) !important;
+  backdrop-filter:none !important;
+  border:1px solid rgba(104,115,95,.42);
+  box-shadow:inset 0 0 0 2px rgba(255,250,241,.28),0 16px 42px rgba(40,58,47,.12);
+}
+.frame:before{opacity:0 !important}
+.intro{background:rgba(249,246,239,.57);padding:20px 15px 3px;border-radius:18px}
+.choice{background:rgba(38,59,61,.94)}
+.choice:nth-child(2){background:rgba(254,250,242,.94)}
+.etsy-choice{background:rgba(245,238,223,.93)}
+main.frame + section{
+  background:rgba(248,246,240,.67) !important;
+  backdrop-filter:blur(3px) !important;
+  border-color:rgba(104,115,95,.35) !important;
+}
+@media(max-width:700px){.frame{background:rgba(248,246,240,.24) !important}.intro{background:rgba(249,246,239,.67)}}
 </style></head>
 <body><div class="wrap"><header><a class="brand" href="/">BLANCO ART HOUSE</a><span class="artist">Ronny Blanco · Original Art</span><nav aria-label="Language / Idioma" class="lang-switch"><button aria-pressed="true" data-lang="en" type="button">EN</button><button aria-pressed="false" data-lang="es" type="button">ES</button></nav></header><main class="frame"><section class="intro"><div class="overline" data-i18n="home.kicker">Welcome to Blanco Art House</div><h1><span data-i18n="home.title">Art beyond</span><br/><em><span data-i18n="home.canvas">the canvas.</span></em></h1><p class="lead" data-i18n="home.lead">Every artwork holds a story. Step inside its world or discover the official record of your limited-edition piece.</p></section><nav aria-label="Explore Blanco Art House" class="choices"><a class="choice" href="/ar/"><div aria-hidden="true" class="symbol">✦</div><h2 data-i18n="home.arTitle">Augmented Reality Experience</h2><p data-i18n="home.arText">Watch selected artworks come to life through your phone’s camera.</p><span class="action"><span data-i18n="home.arAction">Enter the experience</span><span aria-hidden="true">↗</span></span></a><a class="choice" href="/verify/"><div aria-hidden="true" class="symbol">◇</div><h2 data-i18n="home.verifyTitle">Verify Your Artwork</h2><p data-i18n="home.verifyText">Search for your artwork and edition code in the official Blanco Art House registry.</p><span class="action"><span data-i18n="home.verifyAction">Verify a certificate</span><span aria-hidden="true">↗</span></span></a><a class="choice etsy-choice" href="https://www.etsy.com/shop/BlancoArtHouse" target="_blank" rel="noopener noreferrer" aria-label="Blanco Art House Shop"><div aria-hidden="true" class="symbol">✧</div><h2 data-i18n="home.etsyTitle">Blanco Art House Shop</h2><p data-i18n="home.etsyText">Explore original art, art reproductions, and special creations in our official Etsy shop.</p><span class="action"><span data-i18n="home.etsyAction">Explore the Collection</span><span aria-hidden="true">↗</span></span></a></nav> </main> <section style="max-width:680px;margin:35px auto;padding:28px 20px;text-align:center;color:#273f3d;background:rgba(248,246,240,.88);border:1px solid rgba(104,115,95,.28);border-radius:14px;backdrop-filter:blur(6px);"> <h2 data-i18n="common.helpTitle" style="font-size:23px;margin-bottom:14px;">We're Here to Help!</h2> <p data-i18n="home.helpText" style="font-size:14px;line-height:1.8;margin-bottom:22px;">     Have questions about your artwork, certificate, or AR experience?     Need assistance or simply want to share your feedback?     We'd love to hear from you! We're always happy to help.   </p> <a data-i18n="common.contact" href="mailto:blancobookseditorial@gmail.com?subject=Blanco%20Art%20House%20-%20Customer%20Support" style="display:inline-block;padding:14px 28px;background:#faf4e8;color:#192f47;text-decoration:none;border-radius:8px;font-weight:bold;">     Contact Us   </a> <p data-i18n="home.tagline" style="font-size:12px;opacity:.7;margin-top:18px;">     Blanco Art House · Made with love, shared with you.   </p> </section> <footer class="bottom">© Blanco Art House · Art by Ronny Blanco</footer></div><script>
 (function(){
