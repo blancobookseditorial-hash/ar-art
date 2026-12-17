@@ -91,6 +91,13 @@
       "status": "registered",
       "image": "/artwork-images/Anatomia-de-una-isla-shirt.jpeg"
     },
+     {
+      "work": "Anatomia de una isla",
+      "edition": "00112172026",
+      "format": "Painting",
+      "status": "registered",
+      "image": "/artwork-images/anatomia-de-una-isla-painting.png"
+    },
     {
       "work": "A Dream of Wings",
       "edition": "00224102026",
