@@ -581,7 +581,7 @@ function renderArtworkGallery(records) {
     card.type = "button";
     card.dataset.work = work;
     card.setAttribute("aria-label", BlancoI18n.t("ar.selectAccessible") + work);
-    const imagePath = registeredImages.get(work)?.path || galleryFallbackImages[work];
+    const imagePath = galleryFallbackImages[work] || registeredImages.get(work)?.path;
     if (imagePath) {
       const img = document.createElement("img");
       img.src = imagePath; img.alt = work; img.loading = i < 4 ? "eager" : "lazy";
